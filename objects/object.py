@@ -9,11 +9,12 @@ class Object:
         self.x = 0
         self.y = 0
         self.speed = 200
-        self.direction = 0
+        self.direction_x = 0    # (1) direction을 전부 direction_x로 변경
+        self.direction_y = 0    # (2) direction_y 추가
 
     def update(self, dt):
-        # self.x = self.x + self.speed * self.direction * dt  # (1) move 전
-        self.move(self.speed*self.direction*dt,0)             # (2) move 후 
+        self.move(self.speed*self.direction_x*dt,
+                  self.speed*self.direction_y*dt)             
 
     def move(self, dt_x, dt_y):
         self.x += dt_x

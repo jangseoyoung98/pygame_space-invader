@@ -1,6 +1,8 @@
 import pygame as py
 from objects.fighter import Fighter
 from objects.alien import Alien
+from objects.beam import Beam
+
 from constants import *
 
 
@@ -14,6 +16,7 @@ py.display.set_caption("수능 피하기")
 clock = py.time.Clock()
 
 fighter = Fighter()
+beam = None
 
 aliens = []
 for y in range(3):      # y: 0, 1, 2
@@ -38,26 +41,32 @@ while running:
 
         if event.type == py.KEYDOWN:
             if event.key == py.K_LEFT:
-                fighter.direction = -1
-            elif event.key == py.K_RIGHT:
-                fighter.direction = +1
+                fighter.direction_x = -1
+            if event.key == py.K_RIGHT:
+                fighter.direction_x = +1
+            if event.key == py.K_SPACE:
+                if beam is None: # 연발 방지
+                    beam = Beam(fighter.x + fighter.image.get_width()/2, fighter.y)
 
         if event.type == py.KEYUP:
             if event.key in [py.K_LEFT, py.K_RIGHT]:
-                fighter.direction = 0
+                fighter.direction_x = 0
 
     fighter.update(dt)
+    if beam:
+        beam.update(dt)
+        if beam.y < 0:  # 연발 방지 -> 화면 끝에 닿으면 다시 장전
+            beam = None
 
     for alien in aliens:
         alien.update(dt)
 
     # 화면에 닿으면 -> 이동 방향 반대로 + 한 칸 내려가기 (False는 계속 내려감 방지)
-    if Alien.should_change_direction:
-        Alien.should_change_direction = False
+    if Alien.should_change_direction_x:
+        Alien.should_change_direction_x = False
 
         for alien in aliens:
-            alien.direction *= -1
-            # alien.y += 50     # (1) move 전
+            alien.direction_x *= -1
             alien.move(0, 50)   # (2) move 후
 
 
@@ -68,6 +77,8 @@ while running:
     #4) 화면에 그리기
     screen.fill((0,0,0))
     fighter.draw(screen)
+    if beam:
+        beam.draw(screen)
     
     for alien in aliens:
         alien.draw(screen)
