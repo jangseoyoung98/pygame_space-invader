@@ -47,6 +47,17 @@ while running:
 
     fighter.update(dt)
 
+    for alien in aliens:
+        alien.update(dt)
+
+    # 화면에 닿으면 -> 이동 방향 반대로 + 한 칸 내려가기 (False는 계속 내려감 방지)
+    if Alien.should_change_direction:
+        Alien.should_change_direction = False
+
+        for alien in aliens:
+            alien.direction *= -1
+            alien.y += 50
+
 
     #2) 게임 캐릭터 위치 정의
 

@@ -8,7 +8,7 @@ class Fighter:
         self.image = py.transform.scale(image, (image.get_width()*2, image.get_height()*2))
         self.x = SCREEN_WIDTH/2 - image.get_width()/2
         self.y = SCREEN_HEIGHT - image.get_height() - 10 # 마진 10
-        self.speed = 100
+        self.speed = 200
         self.direction = 0
 
     def update(self, dt):
