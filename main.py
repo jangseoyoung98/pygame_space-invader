@@ -31,7 +31,8 @@ while running:
 
     #1) 이벤트 처리(키보드, 마우스 등)
     for event in py.event.get():
-        if event.type == py.QUIT:
+        if (event.type == py.QUIT or
+            (event.type == py.KEYDOWN and event.key == py.K_ESCAPE)):
             running = False
             break
 
