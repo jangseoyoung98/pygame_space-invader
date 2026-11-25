@@ -56,7 +56,8 @@ while running:
 
         for alien in aliens:
             alien.direction *= -1
-            alien.y += 50
+            # alien.y += 50     # (1) move 전
+            alien.move(0, 50)   # (2) move 후
 
 
     #2) 게임 캐릭터 위치 정의
