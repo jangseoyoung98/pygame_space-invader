@@ -23,9 +23,6 @@ for y in range(3):      # y: 0, 1, 2
         alien.x = 70 + 50 * x
         alien.y = 100 + 70 * y
 
-# (2) 필요한 변수 선언
-speed = 100     # 속도
-direction = 0    # 방향 : 왼쪽 -1 / 오른쪽 + 1
 
 running = True
 while running:
@@ -40,18 +37,15 @@ while running:
 
         if event.type == py.KEYDOWN:
             if event.key == py.K_LEFT:
-                # fighter.x -= 10 -> (1) 키를 누르면 쭉 나가지 못함
-                direction = -1
+                fighter.direction = -1
             elif event.key == py.K_RIGHT:
-                # fighter.x += 10
-                direction = +1
+                fighter.direction = +1
 
         if event.type == py.KEYUP:
             if event.key in [py.K_LEFT, py.K_RIGHT]:
-                direction = 0
+                fighter.direction = 0
 
-    distance = speed * direction * dt
-    fighter.x += distance
+    fighter.update(dt)
 
 
     #2) 게임 캐릭터 위치 정의
