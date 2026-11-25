@@ -17,6 +17,18 @@ image = py.transform.scale(image, (image.get_width()*2, image.get_height()*2))
 x = screen_width/2 - image.get_width()/2
 y = screen_height - image.get_height() - 10 # 마진 10
 
+image_alien = py.image.load("assets/images/alien1.png")
+image_alien = py.transform.scale(image_alien, (image_alien.get_width()*2, image_alien.get_height()*2))
+x_alien = 70
+y_alien = 100
+
+#2 에일리언 그룹 위치 
+alien_pos = [
+    (70+50*0,100+70*0), (70+50*1,100+70*0), (70+50*2,100+70*0), (70+50*3,100+70*0), 
+    (70+50*0,100+70*1), (70+50*1,100+70*1), (70+50*2,100+70*1), (70+50*3,100+70*1),
+    (70+50*0,100+70*2), (70+50*1,100+70*2), (70+50*2,100+70*2), (70+50*3,100+70*2),
+]
+
 running = True
 while running:
 
@@ -31,6 +43,11 @@ while running:
     #4) 화면에 그리기
     screen.fill((0,0,0)) # 화면을 매 프레임마다 새로 지워야 함! -> 이전 프레임의 그림을 지우는 기능
     screen.blit(image, (x,y))
+    
+    # screen.blit(image_alien, (x_alien,y_alien)) #1 에일리언 1개 출력
+    for pos in alien_pos:                         #2 에일리언 그룹 출력
+        screen.blit(image_alien, pos)
+       
 
     py.display.update()
 
