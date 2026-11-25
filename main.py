@@ -2,6 +2,7 @@ import pygame as py
 from objects.fighter import Fighter
 from objects.alien import Alien
 from objects.beam import Beam
+from objects.bomb import Bomb
 
 from constants import *
 
@@ -25,7 +26,7 @@ for y in range(3):      # y: 0, 1, 2
         aliens.append(alien)
         alien.x = 70 + 50 * x
         alien.y = 100 + 70 * y
-
+bombs = []
 
 running = True
 while running:
@@ -60,6 +61,13 @@ while running:
 
     for alien in aliens:
         alien.update(dt)
+        bomb = alien.shoot()
+        if bomb:
+            bombs.append(bomb)
+    for bomb in bombs:
+        bomb.update(dt)
+        if SCREEN_HEIGHT < bomb.y:
+            bombs.remove(bomb)
 
     # 화면에 닿으면 -> 이동 방향 반대로 + 한 칸 내려가기 (False는 계속 내려감 방지)
     if Alien.should_change_direction_x:
@@ -68,7 +76,6 @@ while running:
         for alien in aliens:
             alien.direction_x *= -1
             alien.move(0, 50)   # (2) move 후
-
 
     #2) 게임 캐릭터 위치 정의
 
@@ -82,7 +89,9 @@ while running:
     
     for alien in aliens:
         alien.draw(screen)
-       
+    for bomb in bombs:
+        bomb.draw(screen)
+   
 
     py.display.update()
 

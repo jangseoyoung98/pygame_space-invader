@@ -1,6 +1,8 @@
 import pygame as py
+import random as rd
 from constants import *
 from objects.object import Object
+from objects.bomb import Bomb
 
 class Alien(Object):
     should_change_direction_x = False
@@ -19,3 +21,8 @@ class Alien(Object):
             Alien.should_change_direction_x = True
         elif self.x <= 0: # 왼쪽
             Alien.should_change_direction_x = True
+
+    def shoot(self):
+        if rd.random() < 0.005:
+            return Bomb(self.x + self.image.get_width()/2, self.y + self.image.get_height())
+        return None
